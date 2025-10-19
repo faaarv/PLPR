@@ -77,13 +77,15 @@ def main():
         img_file = os.path.join(SOURCE_DATA_DIR, base_filename + '.jpg')
         
         if not os.path.exists(img_file):
+            print(f"Error: Missing image file for {base_filename}. Skipping annotation and split.")
             continue
             
         tree = ET.parse(xml_file)
         size = tree.getroot().find('size')
         img_width = int(size.find('width').text)
         img_height = int(size.find('height').text)
-                yolo_data = convert_voc_to_yolo(xml_file, img_width, img_height, final_class_id_map)
+        
+        yolo_data = convert_voc_to_yolo(xml_file, img_width, img_height, final_class_id_map)
         
         if is_train:
             dest_img_path = os.path.join(train_img_dir, base_filename + '.jpg')
