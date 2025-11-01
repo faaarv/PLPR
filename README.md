@@ -14,5 +14,8 @@ A deep learning pipeline for detecting and recognizing vehicle license plates us
 
 ## Results
 ![plate recognition example](example/1111_result.jpg)
-OCR model outputs accurate reads on challenging images
+![plate recognition example](example/4_result.jpg)
+
+
+OCR model outputs reads on challenging images
 
